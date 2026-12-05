@@ -1,0 +1,154 @@
+/* A4 master. Each sheet carries a running head, stable destination and folio. */
+@page{size:A4 portrait;margin:0}
+body.book{background:#e7eae6;color:#233832;margin:0;font-family:"PingFang SC","Microsoft YaHei","Noto Sans CJK SC","Arial Unicode MS",sans-serif;line-height:1.62;--book-ink:#213b33;--book-accent:#306c58;--book-line:#cfd9ce}
+.book *{box-sizing:border-box}
+.book .sheet{width:210mm;height:296.8mm;margin:10px auto;padding:13mm 16mm 16mm;background:white;position:relative;break-after:page;page-break-after:always;overflow:visible;color:#263a34;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+.book .sheet:last-child{break-after:auto;page-break-after:auto}
+.book .running,.book .folio{display:flex;align-items:center;justify-content:space-between;gap:8mm;font-family:"Helvetica Neue","PingFang SC",sans-serif;color:#486358;font-size:8pt;font-weight:560;letter-spacing:.055em}
+.book .running{border-bottom:1px solid var(--book-line);min-height:7.5mm;padding-bottom:2.5mm}
+.book .running span:first-child{letter-spacing:.035em;text-transform:none}
+.book .folio{position:absolute;bottom:9mm;left:16mm;right:16mm;border-top:1px solid var(--book-line);padding-top:2.4mm}
+.book .folio span{font-family:"Helvetica Neue",sans-serif;font-weight:650;letter-spacing:.17em}
+.book a{color:#2e6958;text-decoration:none}
+.book .paper-body{padding-top:8mm;display:block;font-size:11.15pt;line-height:1.58}
+.book .paper-label{color:#397258;font-weight:650;letter-spacing:.09em;font-size:8.8pt;line-height:1.3;margin:0 0 3mm}
+.book h1,.book h2,.book h3,.book p,.book figure,.book dl,.book ol,.book ul{margin:0}
+.book h1{font-family:"Songti SC","Noto Serif CJK SC","SimSun",serif;color:#203d32;font-weight:700;font-size:27pt;line-height:1.23;letter-spacing:-.02em;margin:0 0 5mm;max-width:none;text-wrap:initial}
+.book .paper-body>.paper-label{margin:0 0 3mm}
+.book .deck{font-size:12pt;color:#435b51;line-height:1.62;margin:0 0 5.1mm;max-width:none}
+.book h3,.book h2{font-family:"PingFang SC","Microsoft YaHei",sans-serif;letter-spacing:0}
+.book h3{font-size:12.8pt;line-height:1.35;color:var(--book-ink);font-weight:660;margin:0 0 1mm}
+.book figcaption{font-size:8.5pt;line-height:1.48;color:#4f655b;margin-top:2mm;text-align:left;display:block}
+.book .photo{display:block;margin:2mm 0 4mm}.book .photo img{width:100%;height:66mm;display:block;object-fit:cover;border-radius:1.5mm}
+.book .unit-overview .paper-body{padding-top:10mm}
+.book .unit-overview .paper-body h1{font-size:36pt;line-height:1.2;margin-bottom:3mm}
+.book .unit-overview .deck{font-size:16pt;color:#314c40;font-family:"Songti SC",serif;font-weight:630;margin:3mm 0}
+.book .unit-overview .paper-body>p:not(.deck):not(.paper-label){margin:3mm 0 5mm}
+.book .goalbox{margin:5mm 0 4mm;padding:4.5mm 5.5mm;background:#f3f7f1;border:0;border-left:2.2pt solid #4d7d61}
+.book .goalbox ul,.book .safety-sources ul{padding-left:5mm;margin:2mm 0 0}.book .goalbox li{margin:1.5mm 0}
+.book .chapter-subnav,.book .back-toc{display:flex;flex-wrap:wrap;gap:2mm 5mm;align-items:center;border-top:1px solid var(--book-line);padding:3mm 0;margin-top:5mm;color:#476548;font-size:9pt}
+.book .chapter-subnav a,.book .back-toc a{font-weight:600}
+.book .diagram{margin:2mm 0 4mm;display:block}
+.book .diagram img{display:block;width:100%;height:auto;max-height:61mm;object-fit:contain;background:#f4f7f3;border-radius:2mm}
+.book .unit-study .diagram img{max-height:64mm}
+.book .notes{display:block;margin:3mm 0}
+.book .notes>div{border:0;border-top:.6pt solid var(--book-line);padding:2.5mm 0 2.8mm;background:transparent}
+.book .notes>div:last-child{border-bottom:0}
+.book .notes p,.book .mini-card p,.book .steps p,.book .callout p,.book .printed-qa p{font-size:11.05pt;line-height:1.56}
+.book .callout{display:block;background:#f1f5ee;border:0;border-left:2.2pt solid #5d846b;border-radius:0;padding:3.3mm 4.7mm;margin:4mm 0}
+.book .call-label{display:block;color:#396147;font-weight:660;letter-spacing:.045em;font-size:9.1pt;margin-bottom:1mm}
+.book .steps{counter-reset:st;list-style:none;margin:4mm 0;padding:0}
+.book .steps>li{counter-increment:st;display:grid;grid-template-columns:9mm 1fr;gap:3mm;padding:3.3mm 0;border:0;border-bottom:.6pt solid var(--book-line);position:relative}
+.book .steps>li::before{content:counter(st,decimal-leading-zero);position:static;display:block;background:none;color:#9a5846;font-family:"Helvetica Neue",sans-serif;font-size:13pt;width:auto;height:auto;line-height:1.4;border:0;border-radius:0}
+.book .flowfig{margin:4mm 0 2mm}
+.book .flowrail{display:grid;grid-template-columns:repeat(4,1fr);gap:1.5mm;background:#f4f7f1;padding:4mm 3mm;border:0}
+.book .flowrail span{display:block;font-size:9.5pt;line-height:1.45;border-right:.8pt solid #b6c7b8;padding:0 2mm}
+.book .flowrail span:last-child{border:0}.book .flowrail i{font:600 8.8pt "Helvetica Neue",sans-serif;letter-spacing:.08em;color:#a05d46;display:block}
+.book .formula-box{background:#f0f5ee;border-top:1px solid #91ad97;border-bottom:1px solid #91ad97;padding:3.7mm 5.4mm;margin:2mm 0 5mm}
+.book .formula-box p{font:650 16pt/1.42 "Helvetica Neue","PingFang SC","Arial Unicode MS",sans-serif;color:#234c39;overflow-wrap:anywhere}
+.book .formula-box div{font-size:10.3pt;line-height:1.55;margin-top:1.7mm}
+.book .two{display:grid;grid-template-columns:1fr 1fr;gap:4mm;margin:4mm 0}
+.book .mini-card{background:#f5f5ee;padding:3.3mm 4mm;border-top:1px solid #aab6a6}.book .mini-card h3{font-size:11.6pt}
+.book .table-scroll{overflow:visible;margin:3mm 0 5mm;display:block;border:0}
+.book table{border-collapse:collapse;table-layout:fixed;width:100%;min-width:0;display:table;font-size:10.9pt;color:#283d33}
+.book caption{caption-side:top;text-align:left;font-size:9pt;font-weight:650;color:#4b6a54;padding:0 0 2mm}
+.book td,.book th{text-align:left;vertical-align:top;padding:3.7mm 3mm;border:0;border-bottom:.6pt solid #cad6cd;background:transparent;overflow-wrap:anywhere;line-height:1.55}
+.book tbody th{font-weight:600}.book thead th{background:#e9f1e9;border-top:1pt solid #78947d;color:#264d39;font-size:9.9pt}
+.book table:not(.numtable) tr>:first-child{width:23%}.book .front-safety table tr>:first-child{width:21%}
+.book .numtable th,.book .numtable td{padding:1.3mm 3mm;font-size:9.6pt;line-height:1.38}
+.book .numtable th:not(:first-child),.book .numtable td:not(:first-child){text-align:right;font-variant-numeric:tabular-nums}
+.book .unit-study .notes>div{padding:2mm 0}.book .unit-study .paper-body,.book .unit-model .paper-body{padding-top:6mm}
+.book .unit-study .deck,.book .unit-model .deck{font-size:10.8pt;margin-bottom:2.8mm}
+.book .unit-study .paper-body h1,.book .unit-model .paper-body h1{font-size:24pt}
+.book .case-observe{display:grid;grid-template-columns:39mm 1fr;gap:4mm;align-items:center;margin:4mm 0;background:#f5f6f0;padding:2mm 3mm}
+.book .case-observe .photo{margin:0}.book .case-observe .photo img{height:22mm;border-radius:0}.book .case-observe p{font-size:9.5pt}.book .case-observe h3{font-size:10.2pt}
+.book .printed-qa{border-top:1px solid var(--book-line);padding:5mm 0}
+.book .printed-qa p{margin-top:1.7mm}
+.book .unit-refs .paper-body{padding-top:5mm}
+.book .unit-refs h1{font-size:23pt;margin-bottom:3mm}
+.book .term-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2.2mm 4mm;margin:2mm 0 3mm}
+.book .term-list>div{background:#f1f5ee;border:0;padding:2mm 3mm}
+.book .term-list dt{font-size:10.3pt;line-height:1.35;font-weight:650;color:#264d39}
+.book .term-list dt small{font-size:8.2pt;display:block;font-weight:520}
+.book .term-list dd{font-size:9.25pt;line-height:1.4;color:#3d5145;margin:1mm 0 0}
+.book .ref-list{list-style:none;counter-reset:ref;padding:0;margin:2mm 0}
+.book .ref-list li{display:grid;grid-template-columns:6mm 1fr;gap:2mm;counter-increment:ref;border-top:.6pt solid var(--book-line);padding:1.8mm 0;font-size:9pt;line-height:1.31}
+.book .ref-list li::before{content:counter(ref,decimal-leading-zero);font-size:9pt;font-weight:600;position:static;color:#a15c48}
+.book .ref-list li strong{display:block;font-weight:640;font-size:9.7pt;line-height:1.3}.book .ref-list li p{font-size:8.6pt;line-height:1.34;color:#435749;margin:.65mm 0 0}
+.book .doi{white-space:normal;overflow-wrap:anywhere}
+.book .cite{font-size:.75em;vertical-align:.15em;white-space:nowrap}
+.book .cover-copy{padding:11mm 0 5mm}
+.book .cover-copy h1{font-size:53pt;line-height:1.04;letter-spacing:-.06em;margin:5mm 0 3mm}
+.book .cover-copy h1 em{font-style:normal;color:#3a7359}
+.book .cover-en{font-family:Georgia,"Times New Roman",serif;font-style:italic;font-size:25pt;line-height:1.2;color:#7c4f50}
+.book .cover-summary{margin:3mm 0;font-size:13pt;color:#344e3c}
+.book .cover-photo img{width:100%;height:112mm;object-fit:cover;object-position:center 47%;border-radius:2mm;display:block}
+.book .toc-list{display:block}
+.book .toc-list>a{display:grid;grid-template-columns:15mm 1fr 16mm;gap:4mm;align-items:center;padding:4.1mm 0;border-bottom:.8pt solid var(--book-line)}
+.book .toc-list>a>span{font-family:Georgia,serif;color:#a4614b;font-size:17pt}
+.book .toc-list>a>strong{font-size:15pt;text-align:right}
+.book .toc-list h2{font-size:17pt;color:#294335;line-height:1.3}.book .toc-list p{font-size:9pt;color:#4d6254}
+.book .front-guide .notes>div{padding:3.6mm 0}
+.book .safety-sources ul{column-count:2;column-gap:5mm;font-size:8.9pt}.book .safety-sources li{break-inside:avoid;margin:1.4mm 0}
+.book .front-safety table{font-size:10pt}.book .front-safety td,.book .front-safety th{padding:2.4mm}
+.book .alpha-index a{display:flex;justify-content:space-between;align-items:center;gap:4mm;border-top:1px solid var(--book-line);padding:3.2mm 0}
+.book .alpha-index strong{font-size:12pt}.book .alpha-index i{font-size:9.5pt;color:#52685c;font-family:Georgia,"PingFang SC",serif}
+.book .alpha-index small{white-space:nowrap;font-size:8.8pt;color:#385c47}
+.book .print-credits>div{display:grid;grid-template-columns:27mm 1fr;gap:4.5mm;align-items:center;border-top:.6pt solid var(--book-line);padding:2.2mm 0}
+.book .print-credits img{width:27mm;height:15.3mm;object-fit:cover;border-radius:1mm}
+.book .print-credits h3{font-size:10.5pt;margin-bottom:.6mm}.book .print-credits p{font-size:9pt;line-height:1.35}.book .print-credits small{display:block;color:#54675a;font-size:7.6pt;line-height:1.2;overflow-wrap:anywhere}
+.book .dense .paper-body{line-height:1.42}.book .dense .paper-body h1{font-size:22pt;margin-bottom:3mm}.book .dense .deck{font-size:10.6pt;line-height:1.42}
+@media print{html,body.book{background:white;width:210mm;margin:0;padding:0}.book .sheet{margin:0;box-shadow:none}.book *{print-color-adjust:exact;-webkit-print-color-adjust:exact}.book .folio{display:flex}.book .running{display:flex}.book a[href]::after{content:none!important}}
+
+.book .full-plate{margin:2.4mm 0 3.2mm}
+.book .full-plate img{max-height:54mm;width:100%;object-fit:contain;display:block}
+.book .field-observation{display:grid;grid-template-columns:62mm 1fr;gap:5mm;margin:4mm 0;align-items:center}
+.book .field-observation .photo{margin:0}
+.book .field-observation .photo img{width:62mm;min-height:0;height:37mm;max-height:37mm;border-radius:1.4mm;object-fit:cover}
+.book .topic-link,.book .topic-cites{font-size:9.1pt;margin:2.5mm 0}
+.book .method-sources{padding-left:5mm;margin:3mm 0}
+.book .method-sources li{font-size:9.1pt;margin:1.2mm 0;line-height:1.28}
+.book .method-sources li p{font-size:8.8pt;margin:.4mm 0}
+.book .special-steak-sources .photo img,.book .special-greens-sources .photo img{height:47mm}
+.book .unit-quiz .printed-qa{padding:3.8mm 0}
+.book .unit-case .steps>li,.book .unit-process .steps>li,.book .unit-lab .steps>li,.book .special-sheet .steps>li{padding:2.5mm 0}
+.book .unit-compare th,.book .unit-compare td,.book .unit-myths th,.book .unit-myths td,.book .unit-guide th,.book .unit-guide td{padding:2.2mm 2.7mm}
+@media print{.book .full-plate a:after{content:none}}
+
+/* Keep the experimental sequence, diagram and recording notes together on A4. */
+.book .unit-lab .paper-body{padding-top:5mm}
+.book .unit-lab .deck{margin-bottom:2.5mm}
+.book .unit-lab .callout{margin:2mm 0;padding:2.5mm 4mm}
+.book .unit-lab .steps{margin:2.5mm 0}
+.book .unit-lab .steps>li{padding:2.3mm 0}
+.book .unit-lab .steps h3,.book .unit-lab .steps p{display:inline;font-size:10.7pt;line-height:1.51}
+.book .unit-lab .steps h3{margin-right:2.2mm}
+.book .unit-lab .two{margin:2.8mm 0}
+.book .unit-lab .mini-card{margin:0;padding:2.5mm 3.3mm}
+.book .unit-lab .mini-card p{font-size:10.5pt;line-height:1.46}
+.book .special-greens-colour .paper-body{padding-top:5mm}
+.book .special-steak-doneness .full-plate img,
+.book .special-greens-timing .full-plate img{max-height:none}
+.book .special-greens-colour .notes>div{padding:1.8mm 0}
+.book .special-greens-colour .notes h3,.book .special-greens-colour .notes p{display:inline;font-size:10.7pt;line-height:1.5}
+.book .special-greens-colour .notes h3{margin-right:2mm}
+.book .special-greens-colour td,.book .special-greens-colour th{padding:2mm 2.4mm;font-size:10pt;line-height:1.45}
+.book .unit-compare .paper-body{padding-top:5.5mm}
+.book .unit-compare .table-scroll{margin:2mm 0 3mm}
+.book .chapter-terms{font-size:9pt;line-height:1.5;margin:2.5mm 0}
+.book .oil-directory { margin: 3.5mm 0; }
+.book .oil-directory > div { padding: 2mm 0; }
+.book .oil-directory a { font-size: 11.3pt; font-weight: 650; }
+.book .oil-directory p { display: block; font-size: 9.5pt; margin: .7mm 0 0; }
+.book .oil-cards { gap: 3.5mm 5.5mm; margin: 3mm 0; }
+.book .oil-entry { padding: 2.5mm 0 0; border-top: .8pt solid #aac0b4; }
+.book .oil-entry h3 { font-size: 11.9pt; margin-bottom: .5mm; }
+.book .oil-en { font-size: 8.6pt; line-height: 1.3; color: #4f6658; }
+.book .oil-entry p { font-size: 10.25pt; line-height: 1.48; margin: 1.15mm 0 0; }
+.book .sheet:has(.oil-cards) .deck { font-size: 10.9pt; margin-bottom: 3mm; }
+.book .sheet:has(.oil-cards) .diagram { margin: 1mm 0 3mm; }
+.book .sheet:has(.oil-cards) .diagram img { max-height: 48mm; }
+.book .unit-fatty-acids .diagram img,.book .unit-rbc-membrane .diagram img,.book .unit-rbc-time .diagram img,.book .unit-omega-index .diagram img { max-height: 79mm; }
+.book .unit-rbc-study .diagram img { max-height: 67mm; }
+.book .unit-rbc-study .notes > div { padding: 2mm 0; }
+.book .unit-lipid-sources-a .ref-list li,.book .unit-lipid-sources-b .ref-list li { padding: 3mm 0; }
