@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="description" content="Le coin de Mark，收着图解和笔记的个人主页。">
+  <title>Le coin de Mark · 个人主页</title>
+  <link rel="canonical" href="https://lecoindemark.github.io/">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 44'%3E%3Ccircle cx='22' cy='22' r='20' fill='%23faf8f2' stroke='%236b3547' stroke-width='2'/%3E%3Ctext x='21' y='31' text-anchor='middle' font-family='Georgia,serif' font-style='italic' font-size='29' fill='%236b3547'%3EM%3C/text%3E%3C/svg%3E">
+  <style>
+    :root {
+      --paper: #faf8f2;
+      --ink: #29291f;
+      --muted: #5a5b50;
+      --accent: #6b3547;
+      --rule: #c9c7b9;
+      --serif: 'Iowan Old Style', 'Palatino Linotype', 'Book Antiqua', Palatino, Georgia, serif;
+      --cn-serif: 'Songti SC', 'Noto Serif CJK SC', 'Source Han Serif SC', SimSun, serif;
+      font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif;
+      background: var(--paper); color: var(--ink); -webkit-text-size-adjust: 100%;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; }
+    a { color: inherit; text-underline-offset: .23em; }
+    a:focus-visible { outline: 2px solid var(--accent); outline-offset: 5px; }
+    .sheet { width: min(62rem, calc(100% - clamp(2.5rem, 10vw, 8rem))); margin: 0 auto; }
+    .skip { position: absolute; top: 0; left: 1rem; padding: .6rem 1rem; background: white; transform: translateY(-120%); z-index: 1; }
+    .skip:focus { transform: translateY(0); }
+    header { display: flex; align-items: center; justify-content: space-between; padding: 1.5rem 0 1.15rem; border-bottom: 1px solid var(--rule); }
+    .monogram { display: grid; place-items: center; width: 2.35rem; height: 2.35rem; border: 1px solid var(--accent); border-radius: 50%; text-decoration: none; color: var(--accent); }
+    .monogram span { font: italic 1.52rem/1 var(--serif); transform: translateX(-.07em); }
+    .jump { display: inline-flex; align-items: center; gap: .55rem; font-size: .9rem; text-decoration: none; padding: .7rem 0 .7rem .7rem; }
+    .jump:hover span:first-child { text-decoration: underline; }
+    .intro { padding: clamp(3rem, 7vw, 5.6rem) 0 clamp(3rem, 7vw, 5.3rem); }
+    h1 { font: 400 clamp(4.8rem, 10.7vw, 8.5rem)/.98 var(--serif); letter-spacing: -.068em; margin: 0; }
+    h1 span { white-space: nowrap; }
+    h1 em { color: var(--accent); font-weight: 400; }
+    .intro p { font: 1.05rem/1.9 var(--cn-serif); margin: 1.75rem 0 0; text-wrap: pretty; }
+    .shelf { border-top: 1px solid var(--ink); padding-top: 1.2rem; }
+    .shelf h2 { margin: 0 0 1rem; font-size: .97rem; font-weight: 580; letter-spacing: .12em; }
+    .entry { display: grid; grid-template-columns: clamp(6rem, 14vw, 9.25rem) minmax(0, 1fr) auto; align-items: center; gap: clamp(1.15rem, 3.3vw, 2.5rem); padding: .8rem 0 1.6rem; text-decoration: none; border-bottom: 1px solid var(--rule); }
+    .cover { display: block; width: 100%; aspect-ratio: 1 / 1.03; height: auto; object-fit: cover; object-position: 49% 45%; border-radius: 2px; }
+    .series { display: block; font: italic 1.01rem/1.3 var(--serif); color: var(--accent); }
+    .entry h3 { font: 600 clamp(1.55rem, 3.1vw, 2.45rem)/1.3 var(--cn-serif); margin: .35rem 0 .5rem; letter-spacing: -.04em; }
+    .inline-arrow { display: none; }
+    .entry p { margin: 0; line-height: 1.72; color: var(--muted); font-size: .93rem; text-wrap: pretty; }
+    .arrow { display: grid; place-items: center; width: 2.8rem; height: 2.8rem; color: var(--accent); border: 1px solid #b9a7a9; border-radius: 50%; font: 1.65rem/1 var(--serif); }
+    .entry:hover h3 { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .19em; }
+    .entry:hover .arrow, .entry:focus-visible .arrow { background: var(--accent); color: white; border-color: var(--accent); }
+    footer { padding: 1rem 0 2rem; color: var(--muted); font-size: .74rem; line-height: 1.8; }
+    footer a:hover { color: var(--accent); }
+    @media (max-width: 36rem) {
+      header { padding-top: 1rem; }
+      h1 { font-size: clamp(4rem, 16.4vw, 5.9rem); }
+      .intro { padding: 3.5rem 0 3rem; }
+      .intro p { margin-top: 1.3rem; font-size: 1rem; }
+      .entry { grid-template-columns: clamp(4.8rem, 23vw, 6.3rem) minmax(0, 1fr); gap: 1rem; position: relative; }
+      .entry p { font-size: .85rem; }
+      .arrow { display: none; }
+      .inline-arrow { display: inline-block; padding-left: .3em; color: var(--accent); font: 400 .7em/1 var(--serif); vertical-align: .14em; }
+    }
+    @media print {
+      :root { background: white; }
+      .sheet { width: 100%; }
+      .jump, .skip, .arrow { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#topics">跳到专题</a>
+  <div class="sheet">
+    <header>
+      <a class="monogram" href="#top" aria-label="Le coin de Mark，回到页首"><span aria-hidden="true">M</span></a>
+      <a class="jump" href="#topics"><span>逛逛专题</span><span aria-hidden="true">↓</span></a>
+    </header>
+    <main id="top">
+      <section class="intro" aria-labelledby="name">
+        <h1 id="name" lang="fr"><span>Le coin</span> <span>de <em>Mark.</em></span></h1>
+        <p>你好，欢迎来坐坐。这里收着一些图解和笔记，遇到感兴趣的，随手翻翻。</p>
+      </section>
+      <section class="shelf" id="topics" aria-labelledby="topics-title">
+        <h2 id="topics-title">专题</h2>
+        <a class="entry" id="food-science-link" href="food-science/" aria-labelledby="food-title" aria-describedby="food-summary">
+          <img class="cover" src="food-science/assets/photos/cover-sm.jpg" width="480" height="320" alt="" decoding="async">
+          <div>
+            <span class="series" lang="en">Food Science</span>
+            <h3 id="food-title">食品科学超图解<span class="inline-arrow" aria-hidden="true">→</span></h3>
+            <p id="food-summary">从牛排的焦壳到青菜的锅盖，十二章图解，一起看懂锅里那点事。</p>
+          </div>
+          <span class="arrow" aria-hidden="true">→</span>
+        </a>
+      </section>
+    </main>
+    <footer>紫甘蓝切面摄影 <a href="https://commons.wikimedia.org/wiki/File:Red_cabbage_cross_section_02.jpg">Amada44</a>，缩放及裁切，依 <a href="https://creativecommons.org/licenses/by-sa/3.0/" lang="en">CC BY-SA 3.0</a> 使用。</footer>
+  </div>
+  <script>
+    if (location.protocol === 'file:') document.getElementById('food-science-link').href = 'food-science/index.html';
+  </script>
+</body>
+</html>
