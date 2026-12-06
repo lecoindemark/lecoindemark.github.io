@@ -35,9 +35,8 @@ h1, h2, h3, p, figure { margin: 0; }
 h1 { font: 500 clamp(2.1rem, 3.1vw, 3.2rem)/1.16 var(--serif); letter-spacing: -.04em; }
 h1 em { display: block; font: italic 400 clamp(5.8rem, 10.8vw, 9.5rem)/.95 var(--latin); letter-spacing: -.075em; color: var(--wine); margin: .03em 0 0 -.035em; }
 .bio { max-width: 32rem; font-size: clamp(1rem, 1.28vw, 1.16rem); line-height: 1.9; }
-.bio [lang="en"] { white-space: nowrap; }
-.bio p + p { margin-top: .7rem; }
-.bio p:last-child { color: var(--muted); }
+.rank-icons { display: flex; align-items: center; gap: .85rem; margin-top: .95rem; }
+.rank-icons img { display: block; width: 2.375rem; height: 2.375rem; object-fit: contain; }
 .work { border-top: 1px solid var(--ink); padding: 1.35rem 0 clamp(2.7rem, 5.5vw, 4.7rem); scroll-margin-top: 1rem; }
 .work h2 { font: 600 clamp(1.28rem, 1.8vw, 1.5rem)/1.4 var(--serif); margin-bottom: 1.3rem; }
 .guides { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(1.4rem, 3.4vw, 2.7rem); }
