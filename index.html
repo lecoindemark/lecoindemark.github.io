@@ -4,102 +4,15 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light">
-  <meta name="description" content="Jingxia（Mark）Yang 的个人主页。刚在 UNSW 读完信息技术硕士，写软件，也写关于牛排、咖啡和游戏电脑的图解。">
-  <title>Le coin de Mark · Jingxia Yang</title>
+  <meta name="description" content="Mark 的个人主页。UNSW 信息技术硕士，喜欢装机、超频、烹饪和咖啡冲煮。在这里读食品科学和游戏电脑图解，或看看软件项目。">
+  <title>Le coin de Mark · 个人主页</title>
   <link rel="canonical" href="https://lecoindemark.github.io/">
+  <link rel="alternate" hreflang="zh-CN" href="https://lecoindemark.github.io/">
+  <link rel="alternate" hreflang="en" href="https://lecoindemark.github.io/en/">
+  <link rel="alternate" hreflang="x-default" href="https://lecoindemark.github.io/">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 44'%3E%3Ccircle cx='22' cy='22' r='21' fill='%23733847'/%3E%3Ctext x='21' y='32' text-anchor='middle' font-family='Georgia,serif' font-style='italic' font-size='30' fill='%23fffaf0'%3EM%3C/text%3E%3C/svg%3E">
-  <style>
-    :root {
-      --paper: #faf8f2;
-      --ink: #262923;
-      --muted: #52574d;
-      --wine: #773a4b;
-      --rule: #c9c8ba;
-      --latin: 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif;
-      --serif: var(--latin), 'Songti SC', 'Noto Serif CJK SC', SimSun, serif;
-      font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif;
-      color: var(--ink);
-      background: var(--paper);
-      -webkit-text-size-adjust: 100%;
-    }
-    * { box-sizing: border-box; }
-    body { margin: 0; }
-    .sheet { width: min(67rem, calc(100% - clamp(2.5rem, 10vw, 9rem))); margin: 0 auto; }
-    a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: .24em; }
-    a:hover { color: var(--wine); }
-    a:focus-visible, summary:focus-visible { outline: 2px solid var(--wine); outline-offset: 4px; }
-    ::selection { color: #321b20; background: #e9cbd2; }
-    .skip { position: absolute; top: .2rem; left: 1rem; z-index: 1; background: var(--paper); padding: .65rem; transform: translateY(-140%); }
-    .skip:focus { transform: none; }
-    header, header nav, .brand, footer { display: flex; align-items: center; }
-    header, footer { justify-content: space-between; gap: 1rem; }
-    header { border-bottom: 1px solid var(--rule); padding: .95rem 0; }
-    header nav { gap: clamp(.8rem, 2.5vw, 2.2rem); }
-    header nav a { text-decoration: none; padding: .55rem 0; font-size: .9rem; }
-    header nav a:hover { text-decoration: underline; }
-    .brand { text-decoration: none; gap: .65rem; font: 500 1.45rem/1.1 var(--latin); white-space: nowrap; }
-    .monogram { display: grid; place-items: center; width: 2.15rem; height: 2.15rem; border: 1px solid currentColor; border-radius: 50%; font: italic 1.45rem/1 var(--latin); color: var(--wine); }
-    .profile { display: grid; grid-template-columns: .93fr 1.07fr; gap: clamp(2.25rem, 7vw, 6.5rem); align-items: center; padding: clamp(3rem, 6vw, 5.7rem) 0; }
-    h1, h2, h3, p, figure { margin: 0; }
-    h1 { font: 500 clamp(2.1rem, 3.1vw, 3.2rem)/1.16 var(--serif); letter-spacing: -.04em; }
-    h1 em { display: block; font: italic 400 clamp(5.8rem, 10.8vw, 9.5rem)/.95 var(--latin); letter-spacing: -.075em; color: var(--wine); margin: .03em 0 0 -.035em; }
-    .bio { max-width: 32rem; font-size: clamp(1rem, 1.28vw, 1.16rem); line-height: 1.9; }
-    .bio p + p { margin-top: .7rem; }
-    .bio p:last-child { color: var(--muted); }
-    .work { border-top: 1px solid var(--ink); padding: 1.35rem 0 clamp(2.7rem, 5.5vw, 4.7rem); scroll-margin-top: 1rem; }
-    .work h2 { font: 600 clamp(1.28rem, 1.8vw, 1.5rem)/1.4 var(--serif); margin-bottom: 1.3rem; }
-    .guides { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(1.4rem, 3.4vw, 2.7rem); }
-    .entry { display: block; color: var(--ink); text-decoration: none; }
-    .cover { display: block; width: 100%; height: auto; aspect-ratio: 2.37; object-fit: cover; border-radius: 3px; }
-    .kitchen-cover { object-position: 50% 43%; background: #483443; }
-    .pc-cover { object-position: 49% 41%; background: #cbd2df; }
-    .series { display: block; font: italic 1rem/1.4 var(--latin); color: var(--wine); margin: .95rem 0 .15rem; }
-    .entry h3 { display: flex; align-items: baseline; justify-content: space-between; gap: .5rem; font: 600 clamp(1.45rem, 2.55vw, 2.15rem)/1.35 var(--serif); }
-    .arrow { flex: none; color: var(--wine); font: 400 .8em/1 var(--latin); padding-right: .1em; }
-    .entry p { color: var(--muted); margin-top: .55rem; font-size: .98rem; line-height: 1.72; text-wrap: pretty; }
-    .entry:hover h3, .entry:focus-visible h3 { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .18em; }
-    .software { padding-bottom: 1.7rem; }
-    .software h2 { margin-bottom: .7rem; }
-    .project { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3.4fr) 1rem; align-items: baseline; gap: 1.25rem; border-bottom: 1px solid var(--rule); padding: 1.05rem 0; text-decoration: none; }
-    .project h3 { font: 500 1.4rem/1.3 var(--serif); }
-    .project p { color: var(--muted); font-size: .95rem; line-height: 1.65; }
-    .project:hover h3, .project:focus-visible h3 { text-decoration: underline; }
-    .project .arrow { font-size: 1.05rem; }
-    footer { align-items: baseline; padding: .1rem 0 2.4rem; color: var(--muted); font-size: .79rem; line-height: 1.8; flex-wrap: wrap; }
-    details { max-width: 30rem; }
-    summary { cursor: pointer; }
-    details p { margin-top: .4rem; }
-    @media (max-width: 42rem) {
-      header { padding: .7rem 0; }
-      .brand { font-size: 1.18rem; gap: .45rem; }
-      .monogram { width: 1.85rem; height: 1.85rem; font-size: 1.24rem; }
-      header nav { gap: .8rem; }
-      header nav a { font-size: .83rem; }
-      .profile { grid-template-columns: 1fr; gap: 1.25rem; padding: 2.65rem 0 2.25rem; }
-      h1 { font-size: clamp(2rem, 7.8vw, 2.8rem); }
-      h1 em { display: inline; font-size: 1.77em; white-space: nowrap; margin: 0; }
-      .bio { max-width: 36rem; line-height: 1.8; }
-      .guides { grid-template-columns: 1fr; gap: 2rem; }
-      .cover { aspect-ratio: 2.45; }
-      .project { grid-template-columns: 1fr auto; gap: .35rem .8rem; }
-      .project p { grid-column: 1; grid-row: 2; }
-      .project .arrow { grid-column: 2; grid-row: 1; }
-    }
-    @media (max-width: 22rem) {
-      header .monogram { display: none; }
-      .sheet { width: calc(100% - 2rem); }
-      .brand { font-size: 1.08rem; }
-      header nav { gap: .65rem; }
-    }
-    @media print {
-      :root { background: white; }
-      .sheet { width: 100%; }
-      header nav, .skip, .arrow { display: none; }
-      .profile { padding: 2rem 0; }
-      .work { padding-bottom: 1rem; }
-      .entry, .project { break-inside: avoid; }
-    }
-  </style>
+  <link rel="stylesheet" href="home.css">
+  <script src="home.js" defer></script>
 </head>
 <body>
   <a class="skip" href="#profile">跳到个人介绍</a>
@@ -111,29 +24,30 @@
         <a href="#software">软件</a>
         <a href="https://github.com/mark-yjx" lang="en">GitHub <span aria-hidden="true">↗</span></a>
       </nav>
+      <a class="language-link" id="language-switch" href="en/index.html" data-directory="en/" lang="en" hreflang="en">English</a>
     </header>
     <main>
       <section class="profile" id="profile" aria-labelledby="name">
         <h1 id="name">你好，我是 <em lang="en">Mark.</em></h1>
         <div class="bio">
-          <p>我叫 <span lang="en">Jingxia Yang</span>，刚在悉尼的 UNSW 读完信息技术硕士。写过帮人核对工资的工具，也做过让学生在 VS Code 里练 Python 的习题集。</p>
-          <p>平时爱看电竞、冲咖啡。煎牛排时也爱琢磨，第一步到底是下肉，还是先开火？</p>
+          <p>我刚在新南威尔士大学（UNSW）读完信息技术硕士。平时喜欢装机和超频，也是个烹饪和咖啡冲煮 <span lang="en">geek</span>。</p>
+          <p><span lang="en">Counter-Strike</span> 打到过 <span lang="en">FACEIT Level 10</span>，<span lang="en">VALORANT</span> 打到过神话（<span lang="en">Immortal</span>）。</p>
         </div>
       </section>
       <section class="work" id="topics" aria-labelledby="topics-title">
         <h2 id="topics-title">我写的图解</h2>
         <div class="guides">
-          <a class="entry" id="food-science-link" href="food-science/" aria-labelledby="food-title" aria-describedby="food-summary">
+          <a class="entry" id="food-science-link" href="food-science/index.html" data-directory="food-science/" hreflang="zh-CN" aria-labelledby="food-title" aria-describedby="food-summary">
             <img class="cover kitchen-cover" src="food-science/assets/photos/cover-sm.jpg" width="480" height="382" alt="" decoding="async">
             <span class="series" lang="en">Food Science</span>
             <h3 id="food-title">食品科学超图解<span class="arrow" aria-hidden="true">→</span></h3>
             <p id="food-summary">把四种煎牛排的方法摊开，看火候怎么影响焦壳和熟度。十二章里还能找到腌肉的盐量和手冲咖啡的萃取率。</p>
           </a>
-          <a class="entry" href="https://mark-yjx.github.io/gaming-pc-101/zh-cn/" aria-labelledby="pc-title" aria-describedby="pc-summary">
+          <a class="entry" href="https://mark-yjx.github.io/gaming-pc-101/zh-cn/" hreflang="zh-CN" aria-labelledby="pc-title" aria-describedby="pc-summary">
             <img class="cover pc-cover" src="media/gaming-pc.jpg" width="860" height="645" alt="" decoding="async">
             <span class="series" lang="en">Gaming PC 101</span>
             <h3 id="pc-title">玩家的电脑课 101<span class="arrow" aria-hidden="true">↗</span></h3>
-            <p id="pc-summary">一台只有 16 GB 内存的电脑，怎么跑得动 90 GB 的游戏？从硬盘上那堆文件，一直追到屏幕亮起的那一帧。</p>
+            <p id="pc-summary">一台只有 16 GB 内存的电脑，怎么跑得动 90 GB 的游戏？从硬盘上那堆文件，一直追到屏幕亮起的那一帧。接下来想写写硬件 DIY 和超频（<span lang="en">overclocking</span>）。</p>
           </a>
         </div>
       </section>
@@ -152,15 +66,12 @@
       </section>
     </main>
     <footer>
-      <span lang="en">Jingxia Yang · <i lang="fr">Le coin de Mark</i></span>
+      <a href="#profile">回到页首 <span aria-hidden="true">↑</span></a>
       <details>
         <summary>封面图片来源</summary>
         <p>紫甘蓝摄影来自 <a href="https://commons.wikimedia.org/wiki/File:Red_cabbage_cross_section_02.jpg">Amada44</a>（<a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>）。主机插图来自 <a href="https://github.com/mark-yjx/gaming-pc-101/blob/en/assets/README.md">Gaming PC 101</a>，由 AI 辅助绘制（<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>）。两图均作缩放与裁切。</p>
       </details>
     </footer>
   </div>
-  <script>
-    if (location.protocol === 'file:') document.getElementById('food-science-link').href = 'food-science/index.html';
-  </script>
 </body>
 </html>
