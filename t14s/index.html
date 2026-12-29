@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow,noarchive">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+  <title>T14s 控制台 · Le coin de Mark</title>
+  <style>
+    :root {
+      color-scheme:light;
+      --paper:#faf8f2; --ink:#242820; --wine:#773a4b; --rule:#cac9bb; --quiet:#55594f;
+      --serif:"Iowan Old Style","Palatino Linotype",Georgia,"Songti SC","Noto Serif CJK SC",serif;
+    }
+    * { box-sizing:border-box }
+    body { margin:0; background:var(--paper); color:var(--ink);
+      font:16px/1.6 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif }
+    [hidden] { display:none!important }
+    main, header { width:min(55rem,90%); margin:auto }
+    header { padding:1.55rem 0 1.2rem; display:flex; align-items:baseline; justify-content:space-between;
+      border-bottom:1px solid var(--ink) }
+    a { color:inherit; text-decoration:none }
+    header a { font:600 1.35rem var(--serif) }
+    header span { font-size:.82rem; color:var(--quiet) }
+    h1 { font:500 clamp(2.65rem,8vw,4.6rem)/1.15 var(--serif); margin:0; letter-spacing:-.04em }
+    h1 span { font-size:.8em; letter-spacing:.02em }
+    .intro { padding:clamp(2rem,7vw,4rem) 0 2.1rem; display:flex; align-items:center; justify-content:space-between; gap:1rem }
+    p { margin:.9rem 0 0; color:var(--quiet); font-size:.95rem }
+    .think { width:9.3rem; flex-shrink:0; position:relative; margin:.5rem 1.1rem 0 0; transform:rotate(-6deg) }
+    .lid { background:#292e2d; border:5px solid #151917; border-radius:6px 6px 3px 3px; aspect-ratio:1.72; padding:.8rem; color:#e5e3ce; font:500 1.65rem monospace; box-shadow:inset 0 0 0 1px #444b46 }
+    .lid::after { content:''; display:inline-block; width:.7em; height:.12em; background:#cab9a2 }
+    .deck { margin:0 -10%; height:1.65rem; background:repeating-linear-gradient(0deg,transparent 0 4px,#555950 4px 5px),repeating-linear-gradient(90deg,#353937 0 7px,#555950 7px 8px); border:.3rem solid #222624; clip-path:polygon(8.4% 0,91.6% 0,100% 100%,0 100%) }
+    .deck::after { content:''; display:block; height:7px; width:7px; background:#d44748; border-radius:100%; margin:.2rem auto }
+    .bar { border-block:1px solid var(--rule); padding:1.35rem 0 1.45rem }
+    label { display:block; font-size:1rem; font-weight:600; margin-bottom:.5rem }
+    .row { display:flex; align-items:center; gap:.65rem }
+    input, button { font:inherit; padding:.7rem .9rem; border-radius:5px }
+    input { background:#fffefa; color:inherit; border:1px solid #85857a; width:100%; min-width:0 }
+    button { border:1px solid var(--wine); background:var(--wine); color:white; cursor:pointer; white-space:nowrap }
+    input:focus-visible, button:focus-visible, a:focus-visible {outline:3px solid var(--wine);outline-offset:4px}
+    .hint { font-size:.86rem; margin:.55rem 0 0; overflow-wrap:anywhere }
+    #error { color:#912436; font-weight:600 }
+    #known { justify-content:space-between; flex-wrap:wrap }
+    #known code { font-size:.96rem; overflow-wrap:anywhere }
+    #change { padding:.1rem 0; background:none; color:var(--wine); border:0; text-decoration:underline; text-underline-offset:4px }
+    nav { display:grid; grid-template-columns:1fr 1fr; border-bottom:1px solid var(--rule); margin-top:1.1rem; padding-bottom:1.1rem }
+    nav a { display:grid; grid-template-columns:1fr auto; align-items:center; gap:.45rem; padding:1.1rem 1.35rem 1.25rem 0 }
+    nav a+a { padding-left:1.7rem; padding-right:0; border-left:1px solid var(--rule) }
+    nav strong { font:600 1.55rem var(--serif) }
+    nav small { grid-column:1/-1; font-size:.88rem; color:var(--quiet) }
+    nav b { font-weight:400; font-size:1.4rem; color:var(--wine) }
+    nav a[href]:hover strong, header a:hover { color:var(--wine); text-decoration:underline; text-underline-offset:.2em }
+    a[aria-disabled="true"] { color:#6a6c61 }
+    a[aria-disabled="true"] b { color:transparent }
+    footer { padding:1.35rem 0 3rem; color:var(--quiet); font-size:.84rem }
+    @media (max-width:620px) {
+      .think { width:5.1rem; margin-right:.55rem }
+      .lid { padding:.25rem; font-size:1rem; border-width:3px }
+      .deck { height:1.15rem }
+      .deck::after { margin:0 auto }
+      .intro { align-items:flex-start; padding-bottom:1.5rem }
+      .intro p { font-size:.87rem }
+      nav { grid-template-columns:1fr; padding:0; margin:0 }
+      nav a, nav a+a { padding:1.3rem .1rem; border-left:0 }
+      nav a+a { border-top:1px solid var(--rule) }
+      header a { font-size:1.15rem }
+      .row { gap:.45rem }
+      #save { padding-inline:.68rem }
+    }
+  </style>
+</head>
+<body>
+<header><a href="/">Le coin de Mark</a><span>私人服务器</span></header>
+<main>
+  <div class="intro">
+    <div><h1>T14s <span>控制台</span></h1><p>先连接 Tailscale，再用 Ubuntu 账号登录。</p></div>
+    <div class="think" aria-hidden="true"><div class="lid">&gt;</div><div class="deck"></div></div>
+  </div>
+  <section class="bar" aria-label="设备">
+    <form id="setup" autocomplete="off">
+      <label for="host">Tailscale 设备全名</label>
+      <div class="row">
+        <input id="host" placeholder="t14s.….ts.net" autocapitalize="none" spellcheck="false" aria-describedby="hint error" required>
+        <button id="save" type="submit">使用此设备</button>
+      </div>
+      <p id="hint" class="hint">在 Tailscale 里复制这台电脑的完整 DNS 名称。地址仅保存在当前浏览器。</p>
+      <p id="error" class="hint" role="alert" hidden></p>
+    </form>
+    <div id="known" class="row" hidden><code id="name"></code><button id="change">忘记设备</button></div>
+  </section>
+  <nav aria-label="控制台功能">
+    <a id="manage" aria-disabled="true" referrerpolicy="no-referrer"><strong>系统管理</strong><b>↗</b><small>终端、系统负载、硬盘和服务日志</small></a>
+    <a id="desktop" aria-disabled="true" referrerpolicy="no-referrer"><strong>远程桌面</strong><b>↗</b><small>在浏览器中打开独立的 Xfce 桌面</small></a>
+  </nav>
+  <footer>登录时请核对浏览器地址栏中的设备名称。连接失败时，请检查设备是否在线以及 Tailscale 是否已连接。</footer>
+  <noscript><p>请开启 JavaScript 以使用设备入口。</p></noscript>
+</main>
+<script>
+  "use strict";
+  const el = id => document.getElementById(id);
+  const key = "t14s.device.v1";
+  function validate(value) {
+    const name = value.trim().toLowerCase().replace(/\.$/, "");
+    const label = /^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$/;
+    const parts = name.split(".");
+    return parts.length === 4 && name.endsWith(".ts.net") && parts.every(x => label.test(x)) ? name : "";
+  }
+  function show(name) {
+    el("known").hidden = !name;
+    el("setup").hidden = !!name;
+    el("name").textContent = name;
+    for (const [id, path] of [["manage","/"],["desktop","/t14s-desktop"]]) {
+      const a = el(id);
+      if (name) {
+        a.href = "https://" + name + ":12443" + path;
+        a.removeAttribute("aria-disabled");
+      } else {
+        a.removeAttribute("href");
+        a.setAttribute("aria-disabled","true");
+      }
+    }
+  }
+  el("setup").addEventListener("submit", e => {
+    e.preventDefault();
+    const name = validate(el("host").value);
+    el("error").hidden = !!name;
+    if (!name) {
+      el("error").textContent = "请填写完整设备名称，例如 t14s.example.ts.net。";
+      el("host").focus();
+      return;
+    }
+    try { localStorage.setItem(key,name); } catch {}
+    show(name);
+    el("manage").focus();
+  });
+  el("change").addEventListener("click", () => {
+    try { localStorage.removeItem(key); } catch {}
+    show("");
+    el("host").value = "";
+    el("host").focus();
+  });
+  let saved = "";
+  try { saved = validate(localStorage.getItem(key) || ""); } catch {}
+  const hint = validate(location.hash.slice(1));
+  if (location.hash) history.replaceState(null,"",location.pathname);
+  if (hint && hint !== saved) {
+    el("host").value = hint;
+    el("hint").textContent = "请与 Tailscale 中的设备全名核对后确认。";
+  } else show(saved);
+</script>
+</body>
+</html>
